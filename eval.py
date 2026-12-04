@@ -12,7 +12,6 @@ from tqdm import tqdm
 from loaders import ArgosDataLoader, DatasetLoader
 from pipelines import pipeline
 from scipy.spatial.distance import pdist, squareform
-from calflops import calculate_flops
 
 
 def cal_cdf(x):
@@ -707,6 +706,13 @@ def build_heatmap_from_samples(
     
     
 def eval_flops(args, cfg, model):
+    try:
+        from calflops import calculate_flops
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "For FLOPs profiling, install calflops==0.3.2, transformers and accelerate."
+        ) from exc
+
     model.eval().to('cpu')
     n_rays = cfg.sampling.n_rays
     n_samples = cfg.sampling.n_samples

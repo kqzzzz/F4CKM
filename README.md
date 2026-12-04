@@ -26,13 +26,13 @@ cd F4CKM/
 ```
 
 ### Requirements
-`Python 3.10.16` is recommended.
 
-Install the required packages with:
+The main experiment uses Python 3.10.16 and PyTorch 2.5.1 (CUDA 12.1). In a fresh Python 3.10.16 environment, install PyTorch first:
+
 ```bash
-pip install -r requirements.txt
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r requirements.txt
 ```
-If you're having issues with installing PyTorch compatible with your CUDA version, we strongly recommend this [documentation page](https://pytorch.org/get-started/previous-versions/).
 
 ## Usage
 + simulator/ contains the code for dataset generation. To generate the datasets, run `generateDataset.m` in MATLAB (R2024a or later recommended).

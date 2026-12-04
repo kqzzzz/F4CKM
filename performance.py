@@ -1,7 +1,7 @@
 from argparse import ArgumentParser
 import sys
 import time
-from eval import eval_channel_gain_map, eval_flops, eval_fast_learning_performance, eval_rate_upperbound, eval_sample_resolution_performance, eval_sample_resolution_performance_single_model, eval_transfer_performance, evaluation, example, latency_test
+from eval import eval_channel_gain_map, eval_flops, eval_fast_learning_performance, eval_rate_upperbound, eval_sample_resolution_performance, eval_transfer_performance, evaluation, example, latency_test
 import os
 import numpy as np
 from omegaconf import OmegaConf
@@ -51,6 +51,10 @@ if args.mode == 'ss':
     eval_sample_resolution_performance(args, cfg)
     sys.exit(0)
 if args.mode == 'sss':
+    try:
+        from eval import eval_sample_resolution_performance_single_model
+    except ImportError:
+        parser.error('--mode sss is not available in this release: the single-model sample-resolution evaluator is missing.')
     eval_sample_resolution_performance_single_model(args, cfg)
     sys.exit(0)
 if args.mode == 'cgm':
